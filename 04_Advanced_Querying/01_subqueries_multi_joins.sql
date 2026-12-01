@@ -8,7 +8,7 @@ SELECT c.user_id,
        h.avg_daily_steps, 
        h.avg_sleep_hours
 FROM Customers c
-INNER JOIN GeoLocation g ON c.location_id = g.location_id
-INNER JOIN HealthMetrics h ON c.user_id = h.user_id
+INNER JOIN geolocation g ON c.geo_id = g.geo_id
+INNER JOIN healthMetrics h ON c.user_id = h.user_id
 WHERE h.avg_daily_steps > 10000
 ORDER BY h.avg_daily_steps DESC;
